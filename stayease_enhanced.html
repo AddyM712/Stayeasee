@@ -1,0 +1,1338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>StayEase — Verified PGs, Stress-Free</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600;9..40,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #F7F5F0;
+      --card: #FFFFFF;
+      --primary: #1B4F72;
+      --primary-dk: #15405E;
+      --primary-lt: #2471A3;
+      --accent: #E8961F;
+      --accent-dk: #C97D10;
+      --accent-lt: #FCD34D;
+      --verified: #16A34A;
+      --verified-bg: #DCFCE7;
+      --text: #1A1A1A;
+      --muted: #6B7280;
+      --border: #E5DDD0;
+      --sh: 0 2px 20px rgba(27,79,114,.08);
+      --sh-h: 0 16px 48px rgba(27,79,114,.20);
+      --r: 14px;
+      --rs: 9px;
+      --hh: 68px;
+      --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    *{margin:0;padding:0;box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);min-height:100vh;overflow-x:hidden}
+    img{display:block}
+    button{cursor:pointer}
+    a{color:inherit;text-decoration:none}
+    ::selection{background:rgba(27,79,114,.15);color:var(--primary)}
+
+    /* ── HEADER ── */
+    header{
+      position:sticky;top:0;z-index:200;
+      background:rgba(247,245,240,.96);
+      backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+      border-bottom:1px solid var(--border);
+      height:var(--hh);display:flex;align-items:center;
+      transition:box-shadow .3s;
+    }
+    header.scrolled{box-shadow:0 4px 24px rgba(27,79,114,.10)}
+    .h-inner{
+      max-width:1200px;margin:0 auto;padding:0 24px;
+      display:flex;align-items:center;justify-content:space-between;width:100%;
+    }
+    .logo{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none;transition:opacity .2s}
+    .logo:hover{opacity:.85}
+    .logo-mark{
+      width:38px;height:38px;
+      background:linear-gradient(135deg,var(--primary),var(--primary-lt));
+      border-radius:11px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+      box-shadow:0 3px 12px rgba(27,79,114,.3);
+      transition:transform .3s var(--ease-spring);
+    }
+    .logo:hover .logo-mark{transform:rotate(-5deg) scale(1.05)}
+    .logo-text{font-family:'Cormorant Garamond',serif;font-size:25px;font-weight:700;color:var(--primary);letter-spacing:-.3px}
+    .logo-text em{font-style:normal;color:var(--accent)}
+    nav{display:flex;align-items:center;gap:4px}
+    nav button{
+      font-size:14px;font-weight:500;color:var(--muted);
+      padding:8px 15px;border-radius:var(--rs);border:none;
+      background:none;transition:all .2s;font-family:'DM Sans',sans-serif;
+      position:relative;overflow:hidden;
+    }
+    nav button::after{
+      content:'';position:absolute;inset:0;background:rgba(27,79,114,.07);
+      transform:scaleX(0);transform-origin:left;transition:transform .25s var(--ease-out-expo);
+      border-radius:var(--rs);
+    }
+    nav button:hover{color:var(--primary)}
+    nav button:hover::after{transform:scaleX(1)}
+    .nav-fav-btn{position:relative}
+    .fav-count{
+      position:absolute;top:-3px;right:-3px;
+      background:var(--accent);color:#fff;
+      font-size:9px;font-weight:700;
+      width:16px;height:16px;border-radius:50%;
+      display:flex;align-items:center;justify-content:center;
+      opacity:0;transform:scale(0);transition:all .3s var(--ease-spring);
+    }
+    .fav-count.show{opacity:1;transform:scale(1)}
+
+    /* ── SEARCH BAR ── */
+    .search-wrap{position:relative;display:flex;align-items:center}
+    .search-input{
+      border:1.5px solid var(--border);border-radius:24px;
+      padding:8px 16px 8px 36px;
+      font-family:'DM Sans',sans-serif;font-size:13px;font-weight:500;
+      color:var(--text);background:var(--bg);
+      width:200px;transition:all .3s var(--ease-out-expo);outline:none;
+    }
+    .search-input:focus{border-color:var(--primary);width:240px;background:#fff;box-shadow:0 0 0 3px rgba(27,79,114,.08)}
+    .search-icon{position:absolute;left:11px;color:var(--muted);pointer-events:none;transition:color .2s}
+    .search-input:focus + .search-icon, .search-wrap:focus-within .search-icon{color:var(--primary)}
+
+    /* ── HERO ── */
+    .hero{
+      background:linear-gradient(140deg,#0D2B40 0%,#1B4F72 55%,#2471A3 100%);
+      padding:88px 24px 72px;text-align:center;position:relative;overflow:hidden;
+    }
+    .hero-bg-orb{
+      position:absolute;border-radius:50%;pointer-events:none;
+    }
+    .hero-bg-orb:nth-child(1){
+      width:600px;height:600px;
+      background:radial-gradient(circle,rgba(36,113,163,.35),transparent 70%);
+      top:-200px;left:-100px;
+      animation:orbFloat 8s ease-in-out infinite;
+    }
+    .hero-bg-orb:nth-child(2){
+      width:400px;height:400px;
+      background:radial-gradient(circle,rgba(232,150,31,.15),transparent 70%);
+      bottom:-100px;right:-50px;
+      animation:orbFloat 10s ease-in-out infinite reverse;
+    }
+    .hero-bg-orb:nth-child(3){
+      width:300px;height:300px;
+      background:radial-gradient(circle,rgba(255,255,255,.05),transparent 70%);
+      top:50%;left:60%;
+      animation:orbFloat 7s ease-in-out infinite 2s;
+    }
+    @keyframes orbFloat{
+      0%,100%{transform:translate(0,0)}
+      33%{transform:translate(30px,-20px)}
+      66%{transform:translate(-20px,15px)}
+    }
+    .hero::before{
+      content:'';position:absolute;inset:0;
+      background-image:url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03' fill-rule='evenodd'%3E%3Ccircle cx='30' cy='30' r='1.5'/%3E%3C/g%3E%3C/svg%3E");
+      pointer-events:none;
+    }
+    .hero-inner{position:relative;max-width:740px;margin:0 auto}
+    .hero-pill{
+      display:inline-flex;align-items:center;gap:7px;
+      background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.15);
+      border-radius:20px;padding:6px 16px;
+      font-size:12px;font-weight:600;color:rgba(255,255,255,.85);
+      letter-spacing:.5px;text-transform:uppercase;margin-bottom:24px;
+      animation:heroFadeDown .7s var(--ease-out-expo) both;
+    }
+    .hero-pill span{display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--accent-lt);animation:pulse 2s infinite}
+    @keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.5;transform:scale(.8)}}
+    @keyframes heroFadeDown{from{opacity:0;transform:translateY(-14px)}to{opacity:1;transform:translateY(0)}}
+    .hero h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(42px,7vw,72px);font-weight:700;
+      color:#fff;line-height:1.02;margin-bottom:20px;letter-spacing:-.5px;
+      animation:heroFadeUp .75s .1s var(--ease-out-expo) both;
+    }
+    .hero h1 em{font-style:italic;color:var(--accent-lt)}
+    @keyframes heroFadeUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .hero p{
+      font-size:18px;color:rgba(255,255,255,.78);margin-bottom:48px;
+      font-weight:300;line-height:1.65;
+      animation:heroFadeUp .75s .2s var(--ease-out-expo) both;
+    }
+
+    /* ── STATS ROW ── */
+    .stats-row{
+      display:flex;justify-content:center;gap:48px;flex-wrap:wrap;
+      margin-bottom:48px;
+      animation:heroFadeUp .75s .25s var(--ease-out-expo) both;
+    }
+    .stat-item{text-align:center}
+    .stat-num{
+      font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;
+      color:#fff;line-height:1;margin-bottom:4px;
+    }
+    .stat-label{font-size:11px;color:rgba(255,255,255,.55);font-weight:500;text-transform:uppercase;letter-spacing:.8px}
+
+    /* ── FILTER BAR ── */
+    .filter-bar{
+      background:#fff;border-radius:18px;padding:20px 20px 16px;
+      box-shadow:0 10px 60px rgba(0,0,0,.22);
+      display:flex;gap:14px;flex-wrap:wrap;align-items:flex-end;
+      animation:heroFadeUp .75s .35s var(--ease-out-expo) both;
+    }
+    .fg{display:flex;flex-direction:column;gap:5px;flex:1;min-width:130px}
+    .fg label{font-size:10px;font-weight:700;text-transform:uppercase;letter-spacing:1.1px;color:var(--muted)}
+    .fg select{
+      border:1.5px solid var(--border);border-radius:var(--rs);
+      padding:10px 34px 10px 12px;font-family:'DM Sans',sans-serif;
+      font-size:14px;font-weight:500;color:var(--text);background:var(--bg);
+      appearance:none;cursor:pointer;transition:border-color .2s, box-shadow .2s;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;background-position:right 10px center;
+    }
+    .fg select:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 3px rgba(27,79,114,.08)}
+    .search-btn{
+      height:42px;padding:0 24px;border:none;
+      background:linear-gradient(135deg,var(--primary),var(--primary-lt));
+      color:#fff;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;
+      border-radius:var(--rs);cursor:pointer;white-space:nowrap;flex-shrink:0;
+      transition:transform .2s var(--ease-spring),box-shadow .2s;
+      box-shadow:0 4px 16px rgba(27,79,114,.35);
+    }
+    .search-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(27,79,114,.45)}
+    .search-btn:active{transform:translateY(0)}
+
+    /* ── SORT & CONTROLS ── */
+    .listings-ctrl{
+      display:flex;align-items:center;justify-content:space-between;
+      margin-bottom:28px;flex-wrap:wrap;gap:12px;
+    }
+    .listings-hdr-left{display:flex;align-items:baseline;gap:12px}
+    .listings-hdr-left h2{font-family:'Cormorant Garamond',serif;font-size:30px;font-weight:600;color:var(--text)}
+    .count-badge{font-size:13px;color:var(--muted);background:var(--border);padding:4px 13px;border-radius:20px;font-weight:500;transition:all .3s}
+    .ctrl-right{display:flex;align-items:center;gap:10px}
+    .sort-select{
+      border:1.5px solid var(--border);border-radius:var(--rs);
+      padding:8px 30px 8px 12px;font-family:'DM Sans',sans-serif;
+      font-size:13px;font-weight:500;color:var(--text);background:var(--bg);
+      appearance:none;cursor:pointer;outline:none;
+      background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%236B7280' stroke-width='2'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+      background-repeat:no-repeat;background-position:right 8px center;
+      transition:border-color .2s;
+    }
+    .sort-select:focus{border-color:var(--primary)}
+    .view-toggle{display:flex;gap:4px;background:var(--border);border-radius:8px;padding:3px}
+    .view-btn{
+      width:30px;height:30px;border:none;border-radius:6px;background:none;cursor:pointer;
+      display:flex;align-items:center;justify-content:center;color:var(--muted);
+      transition:all .2s;
+    }
+    .view-btn.active{background:#fff;color:var(--primary);box-shadow:0 2px 6px rgba(0,0,0,.1)}
+
+    /* ── LISTINGS SECTION ── */
+    .listings-sec{max-width:1200px;margin:0 auto;padding:52px 24px 80px}
+
+    /* ── GRID ── */
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;transition:all .3s}
+    @media(min-width:700px){.grid{grid-template-columns:repeat(3,1fr)}}
+    @media(min-width:1050px){.grid{grid-template-columns:repeat(4,1fr)}}
+    .grid.list-view{grid-template-columns:1fr}
+    .grid.list-view .card{flex-direction:row;height:160px}
+    .grid.list-view .card-img{width:200px;flex-shrink:0;height:100%}
+    .grid.list-view .card-body{display:flex;flex-direction:column;flex:1;justify-content:space-between}
+    .grid.list-view .card-btn{width:auto;padding:8px 18px}
+
+    /* ── PG CARD ── */
+    .card{
+      background:var(--card);border-radius:var(--r);overflow:hidden;
+      box-shadow:var(--sh);border:1px solid var(--border);
+      cursor:pointer;
+      transform:translateY(16px);opacity:0;
+      transition:transform .35s var(--ease-out-expo),box-shadow .35s,opacity .35s,border-color .2s;
+    }
+    .card.visible{transform:translateY(0);opacity:1}
+    .card:hover{transform:translateY(-6px);box-shadow:var(--sh-h)}
+    .card-img{position:relative;height:170px;overflow:hidden;background:#CBD5E1}
+    .card-img img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out-expo)}
+    .card:hover .card-img img{transform:scale(1.09)}
+    .v-badge{
+      position:absolute;top:10px;left:10px;
+      background:var(--verified);color:#fff;
+      font-size:10px;font-weight:700;letter-spacing:.9px;text-transform:uppercase;
+      padding:4px 9px;border-radius:6px;display:flex;align-items:center;gap:4px;
+      backdrop-filter:blur(4px);
+    }
+    .fav-btn{
+      position:absolute;top:10px;right:10px;
+      width:32px;height:32px;border-radius:50%;
+      background:rgba(255,255,255,.85);backdrop-filter:blur(6px);
+      border:none;display:flex;align-items:center;justify-content:center;
+      transition:all .25s var(--ease-spring);color:var(--muted);cursor:pointer;
+    }
+    .fav-btn:hover{transform:scale(1.1);background:#fff;color:#E11D48}
+    .fav-btn.active{color:#E11D48;background:#fff}
+    .fav-btn.active svg{fill:#E11D48}
+    .card-body{padding:14px}
+    .card-name{font-weight:600;font-size:15px;color:var(--text);margin-bottom:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .card-loc{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:4px;margin-bottom:8px}
+    .card-rating{display:flex;align-items:center;gap:5px;margin-bottom:8px}
+    .stars{display:flex;gap:1px}
+    .star{color:#FCD34D;font-size:11px}
+    .star.empty{color:#D1D5DB}
+    .rating-text{font-size:11px;color:var(--muted);font-weight:500}
+    .card-price{font-size:14px;font-weight:700;color:var(--primary);margin-bottom:10px}
+    .card-tags{display:flex;gap:5px;margin-bottom:14px;flex-wrap:wrap}
+    .tag{display:flex;align-items:center;gap:3px;background:#EEF2FF;color:var(--primary);font-size:10px;font-weight:600;padding:3px 8px;border-radius:20px}
+    .card-btn{
+      display:block;width:100%;text-align:center;
+      background:var(--primary);color:#fff;border:none;
+      border-radius:var(--rs);padding:10px;
+      font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;
+      transition:background .2s, transform .15s;letter-spacing:.2px;
+    }
+    .card-btn:hover{background:var(--primary-dk);transform:translateY(-1px)}
+    .card-btn:active{transform:translateY(0)}
+    .no-results{text-align:center;padding:64px 24px;color:var(--muted);grid-column:1/-1}
+    .no-results h3{font-size:22px;margin-bottom:8px;font-family:'Cormorant Garamond',serif;color:var(--text)}
+    .no-results-emoji{font-size:48px;margin-bottom:16px}
+
+    /* ── ACTIVE FILTERS ── */
+    .active-filters{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px;min-height:0;transition:all .3s}
+    .filter-chip{
+      display:inline-flex;align-items:center;gap:6px;
+      background:rgba(27,79,114,.1);color:var(--primary);
+      font-size:12px;font-weight:600;padding:5px 11px;border-radius:20px;
+      animation:chipIn .25s var(--ease-spring) both;
+    }
+    @keyframes chipIn{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+    .chip-x{
+      cursor:pointer;width:16px;height:16px;border-radius:50%;
+      background:rgba(27,79,114,.15);display:flex;align-items:center;justify-content:center;
+      transition:background .2s;font-size:10px;line-height:1;
+    }
+    .chip-x:hover{background:rgba(27,79,114,.3)}
+
+    /* ── TOAST ── */
+    .toast-stack{
+      position:fixed;bottom:24px;right:24px;z-index:9999;
+      display:flex;flex-direction:column;gap:8px;pointer-events:none;
+    }
+    .toast{
+      background:#1A1A1A;color:#fff;
+      border-radius:12px;padding:14px 18px;
+      font-size:14px;font-weight:500;
+      display:flex;align-items:center;gap:10px;
+      box-shadow:0 8px 32px rgba(0,0,0,.25);
+      pointer-events:all;max-width:300px;
+      animation:toastIn .4s var(--ease-out-expo) both;
+    }
+    .toast.out{animation:toastOut .3s var(--ease-out-expo) both}
+    @keyframes toastIn{from{opacity:0;transform:translateY(16px) scale(.95)}to{opacity:1;transform:translateY(0) scale(1)}}
+    @keyframes toastOut{to{opacity:0;transform:translateY(8px) scale(.95)}}
+    .toast-icon{font-size:18px;flex-shrink:0}
+
+    /* ── ABOUT STRIP ── */
+    .about-strip{
+      background:linear-gradient(135deg,var(--primary-dk),var(--primary));
+      color:#fff;padding:80px 24px;text-align:center;position:relative;overflow:hidden;
+    }
+    .about-strip::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(ellipse at 80% 50%,rgba(232,150,31,.15),transparent 60%);
+    }
+    .about-strip-inner{position:relative;max-width:640px;margin:0 auto}
+    .about-strip h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,42px);font-weight:700;margin-bottom:18px}
+    .about-strip p{font-size:16px;opacity:.82;line-height:1.78;font-weight:300;margin-bottom:32px}
+    .trust-badges{display:flex;justify-content:center;gap:32px;flex-wrap:wrap}
+    .trust-badge{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:600;opacity:.9}
+    .trust-badge-icon{width:28px;height:28px;background:rgba(255,255,255,.15);border-radius:50%;display:flex;align-items:center;justify-content:center}
+
+    /* ── HOW IT WORKS ── */
+    .hiw{max-width:880px;margin:0 auto;padding:72px 24px 88px}
+    .hiw-heading{
+      text-align:center;margin-bottom:64px;
+    }
+    .hiw-heading h1{
+      font-family:'Cormorant Garamond',serif;
+      font-size:clamp(32px,5vw,54px);font-weight:700;
+      color:var(--primary);line-height:1.08;margin-bottom:14px;
+    }
+    .hiw-heading p{font-size:16px;color:var(--muted);font-weight:300;max-width:460px;margin:0 auto;line-height:1.7}
+    .steps{display:flex;flex-direction:column;gap:20px}
+    .step{
+      background:var(--card);border-radius:18px;padding:36px;
+      display:flex;gap:28px;align-items:flex-start;
+      box-shadow:var(--sh);border:1px solid var(--border);
+      position:relative;overflow:hidden;
+      transform:translateX(-20px);opacity:0;
+      transition:transform .5s var(--ease-out-expo),opacity .5s,box-shadow .3s;
+    }
+    .step:nth-child(even){transform:translateX(20px)}
+    .step.visible{transform:translateX(0);opacity:1}
+    .step:hover{box-shadow:var(--sh-h)}
+    .step::after{
+      content:'';position:absolute;top:0;left:0;width:4px;height:100%;
+      background:linear-gradient(to bottom,var(--primary),var(--primary-lt));
+      border-radius:4px 0 0 4px;
+    }
+    .step-icon{
+      flex-shrink:0;width:64px;height:64px;
+      background:linear-gradient(135deg,var(--primary),var(--primary-lt));
+      border-radius:18px;display:flex;align-items:center;justify-content:center;
+      box-shadow:0 6px 20px rgba(27,79,114,.3);
+      transition:transform .3s var(--ease-spring);
+    }
+    .step:hover .step-icon{transform:rotate(-5deg) scale(1.05)}
+    .step-body h3{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:700;margin-bottom:10px;color:var(--text)}
+    .step-body p{font-size:15px;line-height:1.78;color:var(--muted)}
+    .step-num{
+      font-family:'Cormorant Garamond',serif;
+      font-size:80px;font-weight:700;
+      color:rgba(27,79,114,.06);
+      position:absolute;right:32px;top:12px;line-height:1;pointer-events:none;
+      letter-spacing:-4px;
+    }
+
+    /* ── DETAIL PAGE ── */
+    .detail{max-width:1020px;margin:0 auto;padding:40px 24px 100px}
+    .back-btn{
+      display:inline-flex;align-items:center;gap:7px;
+      font-size:14px;font-weight:500;color:var(--muted);
+      margin-bottom:28px;padding:9px 16px;border:1.5px solid var(--border);
+      background:#fff;border-radius:24px;
+      font-family:'DM Sans',sans-serif;
+      transition:all .2s;box-shadow:0 2px 8px rgba(0,0,0,.06);
+    }
+    .back-btn:hover{color:var(--primary);border-color:var(--primary);transform:translateX(-3px)}
+    .gallery-main{
+      border-radius:18px;overflow:hidden;height:440px;margin-bottom:12px;
+      background:#CBD5E1;cursor:zoom-in;position:relative;
+    }
+    .gallery-main img{width:100%;height:100%;object-fit:cover;transition:transform .5s var(--ease-out-expo)}
+    .gallery-main:hover img{transform:scale(1.02)}
+    .gallery-overlay{
+      position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.35),transparent 50%);
+      display:flex;align-items:flex-end;padding:24px;
+      opacity:0;transition:opacity .3s;
+    }
+    .gallery-main:hover .gallery-overlay{opacity:1}
+    .gallery-overlay-text{color:#fff;font-size:13px;font-weight:600;display:flex;align-items:center;gap:6px}
+    .gallery-thumbs{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:44px}
+    .gallery-thumbs img{
+      height:86px;width:100%;object-fit:cover;border-radius:10px;
+      border:2px solid transparent;transition:all .25s;cursor:pointer;background:#CBD5E1;
+    }
+    .gallery-thumbs img.active{border-color:var(--primary);transform:scale(1.03)}
+    .gallery-thumbs img:hover{border-color:var(--accent)}
+    .detail-layout{display:grid;grid-template-columns:1fr;gap:40px}
+    @media(min-width:760px){.detail-layout{grid-template-columns:1fr 340px}}
+    .detail-name{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,44px);font-weight:700;color:var(--text);margin-bottom:14px}
+    .detail-meta{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+    .v-badge-lg{
+      background:var(--verified);color:#fff;
+      font-size:12px;font-weight:700;letter-spacing:.8px;
+      padding:7px 16px;border-radius:8px;
+      display:flex;align-items:center;gap:6px;
+    }
+    .detail-addr{font-size:15px;color:var(--muted);display:flex;align-items:center;gap:5px}
+    .detail-rating{display:flex;align-items:center;gap:7px}
+    .maps-link{
+      display:inline-flex;align-items:center;gap:6px;
+      color:var(--primary);font-size:13px;font-weight:600;
+      padding:6px 14px;background:rgba(27,79,114,.07);border-radius:20px;
+      transition:all .2s;margin-top:8px;
+    }
+    .maps-link:hover{background:rgba(27,79,114,.14);transform:translateX(2px)}
+
+    /* Tabs */
+    .tabs-wrap{margin-top:36px}
+    .tabs-hdr{display:flex;border-bottom:2px solid var(--border);margin-bottom:28px;overflow-x:auto;gap:0}
+    .tab-btn{
+      padding:11px 22px;font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;
+      color:var(--muted);border:none;background:none;cursor:pointer;
+      border-bottom:2px solid transparent;margin-bottom:-2px;
+      transition:all .2s;white-space:nowrap;position:relative;
+    }
+    .tab-btn.active{color:var(--primary);border-bottom-color:var(--primary)}
+    .tab-btn:hover{color:var(--primary)}
+    .tab-panel{display:none;animation:tabIn .25s var(--ease-out-expo) both}
+    .tab-panel.active{display:block}
+    @keyframes tabIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+    .tab-panel p{font-size:15px;line-height:1.82;color:var(--muted)}
+    .fac-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+    @media(min-width:480px){.fac-grid{grid-template-columns:repeat(3,1fr)}}
+    .fac-item{
+      display:flex;align-items:center;gap:10px;
+      background:var(--bg);border-radius:10px;padding:12px 14px;
+      font-size:13px;font-weight:500;color:var(--text);
+      border:1px solid var(--border);
+      transition:border-color .2s,transform .2s;
+    }
+    .fac-item:hover{border-color:var(--primary);transform:translateX(3px)}
+    .fac-chk{
+      width:22px;height:22px;background:var(--verified-bg);border-radius:50%;
+      display:flex;align-items:center;justify-content:center;flex-shrink:0;
+    }
+    .rules-list{list-style:none;display:flex;flex-direction:column;gap:10px}
+    .rules-list li{
+      display:flex;align-items:flex-start;gap:10px;
+      font-size:14px;color:var(--text);
+      padding:12px 16px;background:#FEF9EE;
+      border-radius:10px;border-left:3px solid var(--accent);line-height:1.5;
+    }
+
+    /* CTA card */
+    .cta-card{
+      background:var(--card);border-radius:20px;padding:30px;
+      box-shadow:var(--sh);border:1px solid var(--border);
+      position:sticky;top:84px;
+    }
+    .cta-price{font-family:'Cormorant Garamond',serif;font-size:38px;font-weight:700;color:var(--primary);margin-bottom:3px;line-height:1}
+    .cta-sub{font-size:13px;color:var(--muted);margin-bottom:24px}
+    .cta-avail{
+      display:flex;align-items:center;gap:7px;
+      background:#DCFCE7;border-radius:8px;padding:10px 14px;
+      font-size:13px;font-weight:600;color:var(--verified);margin-bottom:20px;
+    }
+    .avail-dot{width:8px;height:8px;border-radius:50%;background:var(--verified);animation:pulse 2s infinite}
+    .wa-btn{
+      display:flex;align-items:center;justify-content:center;gap:10px;
+      width:100%;background:linear-gradient(135deg,#25D366,#1EAA52);color:#fff;
+      border-radius:14px;padding:17px;
+      font-family:'DM Sans',sans-serif;font-size:16px;font-weight:700;
+      transition:all .2s var(--ease-spring);margin-bottom:12px;
+      box-shadow:0 6px 20px rgba(37,211,102,.35);
+    }
+    .wa-btn:hover{transform:translateY(-3px);box-shadow:0 10px 30px rgba(37,211,102,.45)}
+    .wa-btn:active{transform:translateY(0)}
+    .call-btn{
+      display:flex;align-items:center;justify-content:center;gap:8px;
+      width:100%;background:rgba(27,79,114,.08);color:var(--primary);
+      border-radius:14px;padding:14px;
+      font-family:'DM Sans',sans-serif;font-size:14px;font-weight:600;
+      border:1.5px solid rgba(27,79,114,.15);
+      transition:all .2s;margin-bottom:14px;
+    }
+    .call-btn:hover{background:rgba(27,79,114,.14);transform:translateY(-1px)}
+    .cta-note{font-size:12px;color:var(--muted);text-align:center;line-height:1.65}
+    .cta-divider{border:none;border-top:1px solid var(--border);margin:20px 0}
+    .cta-tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:20px}
+    .detail-fav-btn{
+      display:flex;align-items:center;justify-content:center;gap:7px;
+      width:100%;background:none;border:1.5px solid var(--border);
+      border-radius:14px;padding:11px;
+      font-family:'DM Sans',sans-serif;font-size:13px;font-weight:600;
+      color:var(--muted);cursor:pointer;margin-top:10px;
+      transition:all .2s;
+    }
+    .detail-fav-btn:hover{border-color:#E11D48;color:#E11D48;background:rgba(225,29,72,.05)}
+    .detail-fav-btn.active{border-color:#E11D48;color:#E11D48;background:rgba(225,29,72,.07)}
+
+    /* ── FAVORITES PAGE ── */
+    .fav-page{max-width:1200px;margin:0 auto;padding:52px 24px 80px}
+    .fav-page h2{font-family:'Cormorant Garamond',serif;font-size:34px;font-weight:700;color:var(--text);margin-bottom:8px}
+    .fav-page p{font-size:15px;color:var(--muted);margin-bottom:36px}
+    .empty-fav{text-align:center;padding:80px 24px}
+    .empty-fav .emoji{font-size:56px;margin-bottom:18px}
+    .empty-fav h3{font-family:'Cormorant Garamond',serif;font-size:28px;color:var(--text);margin-bottom:8px}
+    .empty-fav p{font-size:15px;color:var(--muted)}
+
+    /* ── ABOUT PAGE ── */
+    .about-strip{background:linear-gradient(135deg,#0D2B40,#1B4F72);color:#fff;padding:80px 24px;text-align:center}
+    .about-strip h2{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,44px);font-weight:700;margin-bottom:18px}
+    .about-strip p{font-size:16px;opacity:.82;max-width:580px;margin:0 auto;line-height:1.78;font-weight:300}
+
+    /* ── FOOTER ── */
+    footer{background:#111827;color:#fff}
+    .footer-owner{
+      background:linear-gradient(135deg,var(--accent),#F59E0B);
+      padding:60px 24px;text-align:center;position:relative;overflow:hidden;
+    }
+    .footer-owner::before{
+      content:'';position:absolute;inset:0;
+      background:radial-gradient(circle at 30% 50%,rgba(255,255,255,.08),transparent 60%);
+    }
+    .footer-owner-inner{position:relative}
+    .footer-owner h3{font-family:'Cormorant Garamond',serif;font-size:clamp(28px,4vw,40px);font-weight:700;color:#111827;margin-bottom:12px}
+    .footer-owner p{font-size:15px;color:rgba(0,0,0,.65);max-width:480px;margin:0 auto 28px;line-height:1.65}
+    .list-btn{
+      display:inline-block;background:#111827;color:#fff;
+      padding:15px 40px;border-radius:12px;font-size:15px;font-weight:700;
+      letter-spacing:.2px;transition:all .2s var(--ease-spring);
+      box-shadow:0 4px 20px rgba(0,0,0,.2);
+    }
+    .list-btn:hover{opacity:.9;transform:translateY(-3px);box-shadow:0 8px 30px rgba(0,0,0,.25)}
+    .footer-bot{
+      padding:32px 24px;max-width:1200px;margin:0 auto;
+      display:flex;align-items:center;justify-content:space-between;
+      flex-wrap:wrap;gap:16px;
+    }
+    .footer-bot p{font-size:13px;color:rgba(255,255,255,.4)}
+    .footer-links{display:flex;gap:24px}
+    .footer-links a{font-size:13px;color:rgba(255,255,255,.5);cursor:pointer;transition:color .2s}
+    .footer-links a:hover{color:#fff}
+
+    /* ── PAGE TRANSITIONS ── */
+    #app{
+      animation:pageFadeIn .4s var(--ease-out-expo) both;
+    }
+    @keyframes pageFadeIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+
+    /* ── SCROLL REVEAL ── */
+    @keyframes revealUp{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:translateY(0)}}
+    .reveal{opacity:0;transform:translateY(20px);transition:opacity .55s var(--ease-out-expo),transform .55s var(--ease-out-expo)}
+    .reveal.visible{opacity:1;transform:translateY(0)}
+
+    /* ── LIGHTBOX ── */
+    .lightbox{
+      position:fixed;inset:0;z-index:9000;
+      background:rgba(0,0,0,.92);
+      display:flex;align-items:center;justify-content:center;
+      opacity:0;pointer-events:none;transition:opacity .3s;
+    }
+    .lightbox.open{opacity:1;pointer-events:all}
+    .lightbox img{max-width:90vw;max-height:88vh;border-radius:12px;object-fit:contain;
+      transform:scale(.9);transition:transform .3s var(--ease-out-expo)}
+    .lightbox.open img{transform:scale(1)}
+    .lb-close{
+      position:absolute;top:24px;right:24px;
+      width:42px;height:42px;border-radius:50%;
+      background:rgba(255,255,255,.1);border:none;color:#fff;
+      font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+      transition:background .2s,transform .2s;
+    }
+    .lb-close:hover{background:rgba(255,255,255,.2);transform:scale(1.1)}
+    .lb-nav{
+      position:absolute;top:50%;transform:translateY(-50%);
+      width:48px;height:48px;border-radius:50%;
+      background:rgba(255,255,255,.1);border:none;color:#fff;
+      font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+      transition:background .2s;
+    }
+    .lb-nav:hover{background:rgba(255,255,255,.2)}
+    .lb-prev{left:24px}
+    .lb-next{right:24px}
+
+    /* ── LOADING SHIMMER ── */
+    .shimmer-card{
+      background:var(--card);border-radius:var(--r);overflow:hidden;
+      border:1px solid var(--border);
+    }
+    .shimmer{
+      background:linear-gradient(90deg,#f0ede8 25%,#e5e0d8 50%,#f0ede8 75%);
+      background-size:200% 100%;
+      animation:shimmer 1.4s infinite;
+    }
+    @keyframes shimmer{from{background-position:200% 0}to{background-position:-200% 0}}
+    .shimmer-img{height:170px}
+    .shimmer-body{padding:14px;display:flex;flex-direction:column;gap:8px}
+    .shimmer-line{height:12px;border-radius:6px}
+    .shimmer-line.w80{width:80%}
+    .shimmer-line.w60{width:60%}
+    .shimmer-line.w40{width:40%}
+
+    /* ── MOBILE ── */
+    @media(max-width:600px){
+      .step{flex-direction:column}
+      .filter-bar{flex-direction:column}
+      .footer-bot{flex-direction:column;text-align:center}
+      .gallery-main{height:260px}
+      .gallery-thumbs{grid-template-columns:repeat(4,1fr)}
+      .stats-row{gap:28px}
+      .search-input{display:none}
+      .ctrl-right{gap:6px}
+    }
+    @media(max-width:600px){
+      .detail-layout{grid-template-columns:1fr}
+    }
+  </style>
+</head>
+<body>
+
+<header id="main-header">
+  <div class="h-inner">
+    <a class="logo" onclick="nav('home')">
+      <div class="logo-mark">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2.5">
+          <path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/>
+          <polyline points="9,22 9,12 15,12 15,22"/>
+        </svg>
+      </div>
+      <span class="logo-text">Stay<em>Ease</em></span>
+    </a>
+    <nav>
+      <div class="search-wrap" style="margin-right:8px">
+        <input class="search-input" type="text" placeholder="Search PGs…" oninput="liveSearch(this.value)" id="nav-search">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+      </div>
+      <button onclick="nav('hiw')">How It Works</button>
+      <button onclick="scrollAbout()">About Us</button>
+      <button onclick="nav('favorites')" class="nav-fav-btn" id="fav-nav-btn">
+        ♡ Saved
+        <span class="fav-count" id="fav-count">0</span>
+      </button>
+    </nav>
+  </div>
+</header>
+
+<div id="app"></div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox(event)">
+  <button class="lb-close" onclick="closeLightbox()">✕</button>
+  <button class="lb-nav lb-prev" onclick="lbNav(-1);event.stopPropagation()">‹</button>
+  <img id="lb-img" src="" alt="">
+  <button class="lb-nav lb-next" onclick="lbNav(1);event.stopPropagation()">›</button>
+</div>
+
+<!-- TOAST STACK -->
+<div class="toast-stack" id="toast-stack"></div>
+
+<footer>
+  <div class="footer-owner">
+    <div class="footer-owner-inner">
+      <h3>Are you a PG Owner?</h3>
+      <p>Want to attract quality tenants and connect with verified seekers? We're looking for partners for our pilot launch in Bengaluru.</p>
+      <a href="https://forms.google.com/#FORM_LINK_HERE" class="list-btn" target="_blank">✦ List Your PG for Free</a>
+    </div>
+  </div>
+  <div class="footer-bot">
+    <p>© 2025 StayEase by The Hearth. All rights reserved.</p>
+    <div class="footer-links">
+      <a onclick="scrollAbout()">About Us</a>
+      <a href="mailto:stayease.win@gmail.com">Contact Us</a>
+      <a onclick="nav('hiw')">How It Works</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+// ─── CONFIG ───────────────────────────────────────────
+const COO = "91XXXXXXXXXX";
+
+// ─── ICONS ────────────────────────────────────────────
+const I = {
+  check:`<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>`,
+  checkW:`<svg width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="3.5"><polyline points="20 6 9 17 4 12"/></svg>`,
+  loc:`<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>`,
+  wifi:`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12.55a11 11 0 0114.08 0M1.42 9a16 16 0 0121.16 0M8.53 16.11a6 6 0 016.95 0M12 20h.01"/></svg>`,
+  food:`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg>`,
+  security:`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>`,
+  laundry:`<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="2" y="2" width="20" height="20" rx="4"/><circle cx="12" cy="13" r="5"/><path d="M8 2v4"/></svg>`,
+  shield:`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>`,
+  camera:`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M23 19a2 2 0 01-2 2H3a2 2 0 01-2-2V8a2 2 0 012-2h4l2-3h6l2 3h4a2 2 0 012 2z"/><circle cx="12" cy="13" r="4"/></svg>`,
+  chat:`<svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>`,
+  back:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M19 12H5M12 5l-7 7 7 7"/></svg>`,
+  maps:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>`,
+  info:`<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#E8961F" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="8" stroke-width="3"/><line x1="12" y1="12" x2="12" y2="16"/></svg>`,
+  wa:`<svg width="22" height="22" viewBox="0 0 24 24" fill="white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>`,
+  heart:`<svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`,
+  heartFill:`<svg width="15" height="15" viewBox="0 0 24 24" fill="#E11D48" stroke="#E11D48" stroke-width="2.5"><path d="M20.84 4.61a5.5 5.5 0 00-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 00-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 000-7.78z"/></svg>`,
+  phone:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.07 11a19.79 19.79 0 01-3.07-8.67A2 2 0 012 .84h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 8.63a16 16 0 006.29 6.29l1.15-1.15a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>`,
+  sort:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="21" y1="10" x2="7" y2="10"/><line x1="21" y1="6" x2="3" y2="6"/><line x1="21" y1="14" x2="3" y2="14"/><line x1="21" y1="18" x2="7" y2="18"/></svg>`,
+  grid4:`<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>`,
+  listV:`<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="11" width="18" height="4" rx="1"/><rect x="3" y="18" width="18" height="4" rx="1"/></svg>`,
+};
+
+const TAG_LABELS = {wifi:"Wi-Fi", food:"Food", security:"Security", laundry:"Laundry"};
+
+// ─── DATA ─────────────────────────────────────────────
+const PGS = [
+  {
+    id:1, name:"Aishwarya Ladies PG",
+    loc:"Koramangala, 5th Block", area:"koramangala", type:"female",
+    price:12000, label:"₹12,000 / month",
+    img:"https://picsum.photos/seed/pg-ladies1/600/400",
+    thumbs:["https://picsum.photos/seed/pg-ladies1/600/400","https://picsum.photos/seed/pg-ladies1a/600/400","https://picsum.photos/seed/pg-ladies1b/600/400","https://picsum.photos/seed/pg-ladies1c/600/400"],
+    tags:["wifi","food","security"],
+    rating:4.8, reviews:42,
+    overview:"Aishwarya Ladies PG is a well-maintained, safe, and homely accommodation in the heart of Koramangala. Ideal for working professionals and students, the PG offers a peaceful environment with all essential amenities. The property is managed by a caring full-time warden and has 24/7 CCTV surveillance, making it one of the most trusted stays in the area.",
+    facilities:["Wi-Fi (High Speed)","Food Included (Veg)","Laundry Service","Power Backup","CCTV Security","Geyser","Housekeeping","Purified Water"],
+    rules:["Curfew: 10:30 PM weekdays, 11:00 PM weekends","No male guests on premises","Security Deposit: 2 months rent","No smoking or alcohol on premises","Day visitors allowed in common area only"]
+  },
+  {
+    id:2, name:"Skyline Co-Living Hub",
+    loc:"Indiranagar, 12th Main", area:"indiranagar", type:"coliving",
+    price:14500, label:"₹14,500 / month",
+    img:"https://picsum.photos/seed/pg-coliving2/600/400",
+    thumbs:["https://picsum.photos/seed/pg-coliving2/600/400","https://picsum.photos/seed/pg-coliving2a/600/400","https://picsum.photos/seed/pg-coliving2b/600/400","https://picsum.photos/seed/pg-coliving2c/600/400"],
+    tags:["wifi","security"],
+    rating:4.6, reviews:28,
+    overview:"Skyline Co-Living Hub is a premium co-living space designed for young professionals who want comfort, community, and convenience. Located in the vibrant Indiranagar neighbourhood, it is minutes from cafes, restaurants, and the metro. Perfect for those who value an active and connected lifestyle.",
+    facilities:["Wi-Fi (Fiber)","Power Backup","CCTV & Biometric Security","Gym Access","Rooftop Lounge","Geyser","Housekeeping","Bike Parking"],
+    rules:["No curfew — secure key card access","Security Deposit: 1 month rent","Guests allowed until 11 PM","No loud music after 10 PM","Common areas to be kept clean"]
+  },
+  {
+    id:3, name:"Gents Executive Stay",
+    loc:"HSR Layout, Sector 6", area:"hsr", type:"male",
+    price:9500, label:"₹9,500 / month",
+    img:"https://picsum.photos/seed/pg-gents3/600/400",
+    thumbs:["https://picsum.photos/seed/pg-gents3/600/400","https://picsum.photos/seed/pg-gents3a/600/400","https://picsum.photos/seed/pg-gents3b/600/400","https://picsum.photos/seed/pg-gents3c/600/400"],
+    tags:["wifi","food"],
+    rating:4.5, reviews:19,
+    overview:"A well-managed executive-style PG for working male professionals in the sought-after HSR Layout area. The property offers single and double occupancy rooms. Homely meals and a calm environment make it a favourite among IT professionals working at the nearby tech parks.",
+    facilities:["Wi-Fi (High Speed)","Food Included (Veg & Non-Veg)","Power Backup","CCTV Security","Geyser","TV in Common Area","Purified Water","Car Parking"],
+    rules:["Curfew: 11:30 PM","Security Deposit: 2 months rent","No alcohol on premises","No overnight guests","Meal timings to be followed"]
+  },
+  {
+    id:4, name:"Comfort Ladies Nest",
+    loc:"Marathahalli, Bridge Road", area:"marathahalli", type:"female",
+    price:8500, label:"₹8,500 / month",
+    img:"https://picsum.photos/seed/pg-nest4/600/400",
+    thumbs:["https://picsum.photos/seed/pg-nest4/600/400","https://picsum.photos/seed/pg-nest4a/600/400","https://picsum.photos/seed/pg-nest4b/600/400","https://picsum.photos/seed/pg-nest4c/600/400"],
+    tags:["wifi","security"],
+    rating:4.3, reviews:15,
+    overview:"Comfort Ladies Nest offers budget-friendly yet quality accommodation for women in Marathahalli. Located near major IT parks with excellent transport links. Managed by a friendly and experienced warden, this is a safe, warm home away from home — ideal for first-time PG residents.",
+    facilities:["Wi-Fi (High Speed)","CCTV Security","Power Backup","Geyser","Housekeeping","Purified Water","Iron & Board","Bike Parking"],
+    rules:["Curfew: 10:00 PM","Security Deposit: 2 months rent","No male visitors","Female guests allowed with prior intimation","No smoking on premises"]
+  },
+  {
+    id:5, name:"Vibrant Boys PG",
+    loc:"Koramangala, 7th Block", area:"koramangala", type:"male",
+    price:11000, label:"₹11,000 / month",
+    img:"https://picsum.photos/seed/pg-vibrant5/600/400",
+    thumbs:["https://picsum.photos/seed/pg-vibrant5/600/400","https://picsum.photos/seed/pg-vibrant5a/600/400","https://picsum.photos/seed/pg-vibrant5b/600/400","https://picsum.photos/seed/pg-vibrant5c/600/400"],
+    tags:["wifi","food","security"],
+    rating:4.7, reviews:33,
+    overview:"Vibrant Boys PG is the perfect choice for young men who want a lively yet professional living environment in Koramangala. Close to tech parks, restaurants, and the thriving social scene. Enjoy homemade meals and a great community of like-minded professionals.",
+    facilities:["Wi-Fi (High Speed)","Food Included (Veg & Non-Veg)","Power Backup","CCTV Security","Geyser","Housekeeping","Purified Water","Near Gym"],
+    rules:["Curfew: 11:00 PM","Security Deposit: 2 months rent","Alcohol in moderation (rooms only)","Guests allowed until 9 PM in common area","No loud music after 11 PM"]
+  },
+  {
+    id:6, name:"The Hearth Co-Living",
+    loc:"Indiranagar, 100 Feet Road", area:"indiranagar", type:"coliving",
+    price:16000, label:"₹16,000 / month",
+    img:"https://picsum.photos/seed/pg-hearth6/600/400",
+    thumbs:["https://picsum.photos/seed/pg-hearth6/600/400","https://picsum.photos/seed/pg-hearth6a/600/400","https://picsum.photos/seed/pg-hearth6b/600/400","https://picsum.photos/seed/pg-hearth6c/600/400"],
+    tags:["wifi","food","security"],
+    rating:4.9, reviews:61,
+    overview:"The Hearth Co-Living is our flagship property — a thoughtfully designed co-living space blending comfort, community, and style. On the iconic 100 Feet Road in Indiranagar, residents enjoy premium amenities, curated community events, and a truly home-like environment. Our most premium listing.",
+    facilities:["Wi-Fi (Fiber)","All Meals Included","Laundry Service","Power Backup","CCTV & Biometric Security","Gym Access","Rooftop Deck","Housekeeping","Purified Water","Bike Parking"],
+    rules:["No curfew — secure key card access","Security Deposit: 1 month rent","Community events encouraged","Guests allowed with 24 hr notice","Common areas to be kept clean"]
+  }
+];
+
+// ─── FAVORITES STATE ──────────────────────────────────
+let favorites = new Set();
+
+function toggleFav(id, event){
+  if(event) event.stopPropagation();
+  const p = PGS.find(x=>x.id===id);
+  if(favorites.has(id)){
+    favorites.delete(id);
+    showToast('💔', `Removed ${p.name} from saved`);
+  } else {
+    favorites.add(id);
+    showToast('❤️', `Saved ${p.name}!`);
+  }
+  updateFavCount();
+  // Update any visible fav buttons
+  document.querySelectorAll(`[data-fav="${id}"]`).forEach(btn => {
+    btn.classList.toggle('active', favorites.has(id));
+    btn.innerHTML = favorites.has(id) ? I.heartFill : I.heart;
+  });
+  document.querySelectorAll(`[data-fav-detail="${id}"]`).forEach(btn => {
+    btn.classList.toggle('active', favorites.has(id));
+    btn.innerHTML = `${favorites.has(id)?I.heartFill:I.heart} ${favorites.has(id)?'Saved':'Save for Later'}`;
+  });
+}
+
+function updateFavCount(){
+  const el = document.getElementById('fav-count');
+  if(!el) return;
+  el.textContent = favorites.size;
+  el.classList.toggle('show', favorites.size > 0);
+}
+
+// ─── TOAST ────────────────────────────────────────────
+function showToast(icon, msg, duration=2500){
+  const stack = document.getElementById('toast-stack');
+  const t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = `<span class="toast-icon">${icon}</span><span>${msg}</span>`;
+  stack.appendChild(t);
+  setTimeout(()=>{
+    t.classList.add('out');
+    setTimeout(()=>t.remove(), 350);
+  }, duration);
+}
+
+// ─── STARS ────────────────────────────────────────────
+function starsHtml(rating){
+  let h = '<div class="stars">';
+  for(let i=1;i<=5;i++){
+    h += `<span class="star${i > Math.round(rating) ? ' empty':''}">${i <= Math.round(rating)?'★':'☆'}</span>`;
+  }
+  return h + '</div>';
+}
+
+// ─── FILTERS & SORT ───────────────────────────────────
+let F = {area:'all', type:'all', budget:'all', search:'', sort:'default'};
+let viewMode = 'grid';
+
+function filtered(){
+  let list = PGS.filter(p => {
+    if(F.area !== 'all' && p.area !== F.area) return false;
+    if(F.type !== 'all' && p.type !== F.type) return false;
+    if(F.budget === 'u10' && p.price >= 10000) return false;
+    if(F.budget === '10-15' && (p.price < 10000 || p.price > 15000)) return false;
+    if(F.budget === 'o15' && p.price <= 15000) return false;
+    if(F.search){
+      const s = F.search.toLowerCase();
+      if(!p.name.toLowerCase().includes(s) && !p.loc.toLowerCase().includes(s)) return false;
+    }
+    return true;
+  });
+  if(F.sort === 'price-asc') list = list.sort((a,b)=>a.price-b.price);
+  if(F.sort === 'price-desc') list = list.sort((a,b)=>b.price-a.price);
+  if(F.sort === 'rating') list = list.sort((a,b)=>b.rating-a.rating);
+  return list;
+}
+
+function updateGrid(){
+  const list = filtered();
+  const grid = document.getElementById('grid');
+  const cnt  = document.getElementById('cnt');
+  if(!grid) return;
+  cnt.textContent = list.length + ' PG' + (list.length!==1?'s':'') + ' found';
+  updateActiveFilters();
+  grid.innerHTML = list.length
+    ? list.map(cardHtml).join('')
+    : `<div class="no-results"><div class="no-results-emoji">🔍</div><h3>No PGs match your filters</h3><p>Try adjusting location, type or budget.</p></div>`;
+  // Staggered card reveal
+  grid.querySelectorAll('.card').forEach((c,i)=>{
+    c.style.transitionDelay = (i * 60) + 'ms';
+    requestAnimationFrame(()=>requestAnimationFrame(()=>c.classList.add('visible')));
+  });
+}
+
+function updateActiveFilters(){
+  const wrap = document.getElementById('active-filters');
+  if(!wrap) return;
+  const chips = [];
+  const labels = {area:{all:'',koramangala:'Koramangala',indiranagar:'Indiranagar',hsr:'HSR Layout',marathahalli:'Marathahalli'},type:{all:'',female:'Female',male:'Male',coliving:'Co-living'},budget:{all:'','u10':'Under ₹10k','10-15':'₹10k–15k','o15':'Above ₹15k'}};
+  if(F.area!=='all') chips.push({key:'area',label:'📍 '+labels.area[F.area]});
+  if(F.type!=='all') chips.push({key:'type',label:'👤 '+labels.type[F.type]});
+  if(F.budget!=='all') chips.push({key:'budget',label:'💰 '+labels.budget[F.budget]});
+  wrap.innerHTML = chips.map(c=>`<div class="filter-chip">${c.label}<span class="chip-x" onclick="clearFilter('${c.key}')">✕</span></div>`).join('');
+}
+
+function clearFilter(key){
+  F[key] = 'all';
+  // Reset the corresponding select
+  const selMap = {area:'sel-area',type:'sel-type',budget:'sel-budget'};
+  const el = document.getElementById(selMap[key]);
+  if(el) el.value = 'all';
+  updateGrid();
+}
+
+function liveSearch(val){
+  F.search = val;
+  if(currentPage === 'home') updateGrid();
+}
+
+function setSort(val){ F.sort = val; updateGrid(); }
+function setView(mode){
+  viewMode = mode;
+  const grid = document.getElementById('grid');
+  if(!grid) return;
+  grid.classList.toggle('list-view', mode==='list');
+  document.querySelectorAll('.view-btn').forEach(b=>b.classList.toggle('active', b.dataset.view===mode));
+}
+
+// ─── CARD HTML ────────────────────────────────────────
+function tagHtml(t){ return `<span class="tag">${I[t]||''} ${TAG_LABELS[t]||t}</span>`; }
+
+function cardHtml(p){
+  const isFav = favorites.has(p.id);
+  return `
+  <div class="card" onclick="showDetail(${p.id})">
+    <div class="card-img">
+      <img src="${p.img}" alt="${p.name}" loading="lazy">
+      <div class="v-badge">${I.checkW} VERIFIED</div>
+      <button class="fav-btn ${isFav?'active':''}" data-fav="${p.id}" onclick="toggleFav(${p.id},event)" title="${isFav?'Remove from saved':'Save'}">
+        ${isFav ? I.heartFill : I.heart}
+      </button>
+    </div>
+    <div class="card-body">
+      <div class="card-name">${p.name}</div>
+      <div class="card-loc">${I.loc} ${p.loc}</div>
+      <div class="card-rating">${starsHtml(p.rating)}<span class="rating-text">${p.rating} (${p.reviews} reviews)</span></div>
+      <div class="card-price">${p.label}</div>
+      <div class="card-tags">${p.tags.map(tagHtml).join('')}</div>
+      <button class="card-btn">View Details</button>
+    </div>
+  </div>`;
+}
+
+// ─── SHIMMER CARDS ────────────────────────────────────
+function shimmerCards(n=4){
+  return Array.from({length:n},()=>`
+  <div class="shimmer-card">
+    <div class="shimmer shimmer-img"></div>
+    <div class="shimmer-body">
+      <div class="shimmer shimmer-line w80"></div>
+      <div class="shimmer shimmer-line w60"></div>
+      <div class="shimmer shimmer-line w40"></div>
+    </div>
+  </div>`).join('');
+}
+
+// ─── PAGES ────────────────────────────────────────────
+function renderHome(){
+  return `
+  <section class="hero">
+    <div class="hero-bg-orb"></div>
+    <div class="hero-bg-orb"></div>
+    <div class="hero-bg-orb"></div>
+    <div class="hero-inner">
+      <div class="hero-pill"><span></span> Bengaluru's Verified PG Network</div>
+      <h1>Find your stay,<br><em>stress-free.</em></h1>
+      <p>Browse personally verified PG accommodations across Bengaluru. Every listing is visited by our team — no fakes, no hidden costs.</p>
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-num" data-count="${PGS.length}">0</div><div class="stat-label">Verified PGs</div></div>
+        <div class="stat-item"><div class="stat-num" data-count="4">0</div><div class="stat-label">Neighbourhoods</div></div>
+        <div class="stat-item"><div class="stat-num" data-count="198" data-suffix="+">0</div><div class="stat-label">Happy Residents</div></div>
+      </div>
+      <div class="filter-bar">
+        <div class="fg">
+          <label>Location</label>
+          <select id="sel-area" onchange="F.area=this.value;updateGrid()">
+            <option value="all">All Areas</option>
+            <option value="koramangala">Koramangala</option>
+            <option value="indiranagar">Indiranagar</option>
+            <option value="hsr">HSR Layout</option>
+            <option value="marathahalli">Marathahalli</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>For</label>
+          <select id="sel-type" onchange="F.type=this.value;updateGrid()">
+            <option value="all">Everyone</option>
+            <option value="female">Female</option>
+            <option value="male">Male</option>
+            <option value="coliving">Co-living</option>
+          </select>
+        </div>
+        <div class="fg">
+          <label>Budget</label>
+          <select id="sel-budget" onchange="F.budget=this.value;updateGrid()">
+            <option value="all">Any Budget</option>
+            <option value="u10">Under ₹10,000</option>
+            <option value="10-15">₹10,000 – ₹15,000</option>
+            <option value="o15">Above ₹15,000</option>
+          </select>
+        </div>
+        <button class="search-btn" onclick="updateGrid()">Search PGs</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="listings-sec">
+    <div class="listings-ctrl">
+      <div class="listings-hdr-left">
+        <h2>Available PGs</h2>
+        <span class="count-badge" id="cnt">${PGS.length} PGs found</span>
+      </div>
+      <div class="ctrl-right">
+        <select class="sort-select" onchange="setSort(this.value)">
+          <option value="default">Sort: Default</option>
+          <option value="price-asc">Price: Low to High</option>
+          <option value="price-desc">Price: High to Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+        <div class="view-toggle">
+          <button class="view-btn active" data-view="grid" onclick="setView('grid')" title="Grid view">${I.grid4}</button>
+          <button class="view-btn" data-view="list" onclick="setView('list')" title="List view">${I.listV}</button>
+        </div>
+      </div>
+    </div>
+    <div id="active-filters" class="active-filters"></div>
+    <div class="grid" id="grid">${shimmerCards(6)}</div>
+  </section>
+
+  <section class="about-strip" id="about">
+    <div class="about-strip-inner">
+      <h2>About StayEase</h2>
+      <p>We're The Hearth — a team passionate about making the PG search experience honest, safe, and stress-free. Every listing on StayEase is personally visited and verified by us. No fakes, no hidden costs, no unreliable brokers. Just real homes, transparently listed.</p>
+      <div class="trust-badges" style="margin-top:32px">
+        <div class="trust-badge"><div class="trust-badge-icon">${I.checkW}</div> Personally Verified</div>
+        <div class="trust-badge"><div class="trust-badge-icon">${I.shield}</div> No Hidden Costs</div>
+        <div class="trust-badge"><div class="trust-badge-icon">${I.wa}</div> Direct Connection</div>
+      </div>
+    </div>
+  </section>`;
+}
+
+function renderHIW(){
+  return `
+  <div class="hiw">
+    <div class="hiw-heading reveal">
+      <h1>Find Your Stay in<br><em style="color:var(--accent)">3 Simple Steps.</em></h1>
+      <p>We've removed all the friction, stress, and uncertainty from finding a PG in Bengaluru.</p>
+    </div>
+    <div class="steps">
+      <div class="step reveal" style="position:relative">
+        <div class="step-icon">${I.shield}</div>
+        <div class="step-body">
+          <h3>Step 1 — Browse Verified Stays</h3>
+          <p>Every PG on StayEase is personally visited and verified by our team. No fakes, no hidden costs, and no unreliable brokers. The VERIFIED badge on every listing means our team has been there — so you don't have to worry.</p>
+        </div>
+        <span class="step-num">01</span>
+      </div>
+      <div class="step reveal" style="position:relative;transition-delay:.1s">
+        <div class="step-icon">${I.camera}</div>
+        <div class="step-body">
+          <h3>Step 2 — Get All the Details</h3>
+          <p>See real photos, transparent facility details, and clear house rules for every single listing. No surprises, no fine print. What you see is exactly what you get — we promise that.</p>
+        </div>
+        <span class="step-num">02</span>
+      </div>
+      <div class="step reveal" style="position:relative;transition-delay:.2s">
+        <div class="step-icon">${I.chat}</div>
+        <div class="step-body">
+          <h3>Step 3 — Connect Directly & Securely</h3>
+          <p>Click 'Connect' and our team will personally introduce you to the PG owner. It's fast, simple, and convenient — and there's always a real person from StayEase to support you through the entire process.</p>
+        </div>
+        <span class="step-num">03</span>
+      </div>
+    </div>
+  </div>`;
+}
+
+function renderFavorites(){
+  const favList = PGS.filter(p=>favorites.has(p.id));
+  return `
+  <div class="fav-page">
+    <h2>Saved PGs</h2>
+    <p>Your shortlisted stays in Bengaluru</p>
+    ${favList.length === 0
+      ? `<div class="empty-fav"><div class="emoji">🏠</div><h3>No saved PGs yet</h3><p>Tap the ♡ on any PG card to save it here.</p></div>`
+      : `<div class="grid">${favList.map(cardHtml).join('')}</div>`
+    }
+  </div>`;
+}
+
+function renderDetail(id){
+  const p = PGS.find(x=>x.id===id);
+  if(!p) return '<p style="padding:40px">PG not found.</p>';
+  const waText = encodeURIComponent(`Hi StayEase! I'm interested in ${p.name}. Please connect me!`);
+  const waUrl = `https://wa.me/${COO}?text=${waText}`;
+  const mapsUrl = `https://maps.google.com/?q=${encodeURIComponent(p.name+', '+p.loc+', Bengaluru')}`;
+  const isFav = favorites.has(p.id);
+
+  return `
+  <div class="detail">
+    <button class="back-btn" onclick="nav('home')">${I.back} Back to Listings</button>
+    <div class="gallery-main" onclick="openLightbox(0)">
+      <img id="gimg" src="${p.thumbs[0]}" alt="${p.name}">
+      <div class="gallery-overlay">
+        <div class="gallery-overlay-text">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="white" stroke-width="2"><path d="M1 1l22 22M16.5 16.5A4.5 4.5 0 0112 20a4.5 4.5 0 01-4.5-4.5 4.5 4.5 0 014.5-4.5 4.5 4.5 0 013.54 1.71"/><path d="M23 13.5a11 11 0 01-2.35 4.85"/></svg>
+          Click to expand
+        </div>
+      </div>
+    </div>
+    <div class="gallery-thumbs">
+      ${p.thumbs.map((t,i)=>`<img src="${t}" class="${i===0?'active':''}" onclick="setThumb(this,${i})" alt="Photo ${i+1}" loading="lazy">`).join('')}
+    </div>
+    <div class="detail-layout">
+      <div>
+        <h1 class="detail-name">${p.name}</h1>
+        <div class="detail-meta">
+          <div class="v-badge-lg">${I.checkW} VERIFIED BY STAYEASE</div>
+          <div class="detail-addr">${I.loc} ${p.loc}</div>
+        </div>
+        <div class="detail-rating" style="margin-bottom:14px">${starsHtml(p.rating)}<span style="font-size:13px;color:var(--muted);font-weight:500;margin-left:6px">${p.rating} · ${p.reviews} reviews</span></div>
+        <a class="maps-link" href="${mapsUrl}" target="_blank">${I.maps} View on Google Maps</a>
+        <div class="tabs-wrap">
+          <div class="tabs-hdr">
+            <button class="tab-btn active" onclick="switchTab(this,'ov')">Overview</button>
+            <button class="tab-btn" onclick="switchTab(this,'fac')">Facilities</button>
+            <button class="tab-btn" onclick="switchTab(this,'rules')">House Rules</button>
+          </div>
+          <div class="tab-panel active" id="tab-ov"><p>${p.overview}</p></div>
+          <div class="tab-panel" id="tab-fac">
+            <div class="fac-grid">
+              ${p.facilities.map(f=>`<div class="fac-item"><div class="fac-chk">${I.check}</div>${f}</div>`).join('')}
+            </div>
+          </div>
+          <div class="tab-panel" id="tab-rules">
+            <ul class="rules-list">${p.rules.map(r=>`<li>${I.info} ${r}</li>`).join('')}</ul>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="cta-card">
+          <div class="cta-price">${p.label}</div>
+          <div class="cta-sub">per person · per month</div>
+          <div class="cta-avail"><span class="avail-dot"></span> Rooms Available</div>
+          <div class="cta-tags">${p.tags.map(tagHtml).join('')}</div>
+          <hr class="cta-divider">
+          <a class="wa-btn" href="${waUrl}" target="_blank">${I.wa} Connect to Book a Visit</a>
+          <a class="call-btn" href="tel:+${COO}">${I.phone} Request a Callback</a>
+          <p class="cta-note">Our team will personally connect you with the PG owner. Fast, free, and completely safe.</p>
+          <button class="detail-fav-btn ${isFav?'active':''}" data-fav-detail="${p.id}" onclick="toggleFav(${p.id},event)">
+            ${isFav ? I.heartFill : I.heart} ${isFav ? 'Saved' : 'Save for Later'}
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>`;
+}
+
+// ─── LIGHTBOX ─────────────────────────────────────────
+let lbImages = [], lbIndex = 0;
+
+function openLightbox(idx){
+  const main = document.getElementById('gimg');
+  if(!main) return;
+  const thumbs = Array.from(document.querySelectorAll('.gallery-thumbs img')).map(i=>i.src);
+  lbImages = thumbs.length ? thumbs : [main.src];
+  lbIndex = idx;
+  document.getElementById('lb-img').src = lbImages[lbIndex];
+  document.getElementById('lightbox').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeLightbox(e){
+  if(e && e.target !== document.getElementById('lightbox') && e.target !== document.getElementById('lb-img') && !e.target.classList.contains('lb-close')) return;
+  document.getElementById('lightbox').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function lbNav(dir){
+  lbIndex = (lbIndex + dir + lbImages.length) % lbImages.length;
+  const img = document.getElementById('lb-img');
+  img.style.opacity = '0';
+  setTimeout(()=>{img.src=lbImages[lbIndex];img.style.opacity='1';},150);
+}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape') closeLightbox({target:document.getElementById('lightbox')});
+  if(e.key==='ArrowRight') lbNav(1);
+  if(e.key==='ArrowLeft') lbNav(-1);
+});
+
+// ─── COUNTER ANIMATION ────────────────────────────────
+function animateCounters(){
+  document.querySelectorAll('[data-count]').forEach(el=>{
+    const target = parseInt(el.dataset.count);
+    const suffix = el.dataset.suffix || '';
+    const dur = 1200, step = 16;
+    const steps = dur/step;
+    let cur = 0;
+    const inc = target/steps;
+    const timer = setInterval(()=>{
+      cur += inc;
+      if(cur >= target){ cur = target; clearInterval(timer); }
+      el.textContent = Math.round(cur) + suffix;
+    }, step);
+  });
+}
+
+// ─── ROUTING ──────────────────────────────────────────
+let currentPage = 'home';
+let currentDetailId = null;
+
+function nav(page){
+  currentPage = page;
+  if(page !== 'detail') F.search = ''; // reset search when leaving detail
+  const app = document.getElementById('app');
+  // Fade out
+  app.style.opacity = '0';
+  app.style.transform = 'translateY(8px)';
+  setTimeout(()=>{
+    if(page === 'home')       app.innerHTML = renderHome();
+    else if(page === 'hiw')   app.innerHTML = renderHIW();
+    else if(page === 'favorites') app.innerHTML = renderFavorites();
+    app.style.animation = 'none';
+    app.style.opacity = '';
+    app.style.transform = '';
+    requestAnimationFrame(()=>{
+      app.style.animation = 'pageFadeIn .4s var(--ease-out-expo) both';
+    });
+    scrollTo(0,0);
+    if(page === 'home'){
+      setTimeout(()=>{
+        updateGrid();
+        animateCounters();
+      }, 60);
+    }
+    if(page === 'hiw'){
+      setTimeout(observeReveal, 100);
+    }
+    updateFavCount();
+  }, 200);
+}
+
+function showDetail(id){
+  currentPage = 'detail';
+  currentDetailId = id;
+  const app = document.getElementById('app');
+  app.style.opacity = '0';
+  app.style.transform = 'translateY(8px)';
+  setTimeout(()=>{
+    app.innerHTML = renderDetail(id);
+    app.style.animation = 'none';
+    app.style.opacity = '';
+    app.style.transform = '';
+    requestAnimationFrame(()=>{
+      app.style.animation = 'pageFadeIn .4s var(--ease-out-expo) both';
+    });
+    scrollTo(0,0);
+  }, 200);
+}
+
+function switchTab(btn, tabId){
+  document.querySelectorAll('.tab-btn').forEach(b=>b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p=>{ p.classList.remove('active'); });
+  btn.classList.add('active');
+  const panel = document.getElementById('tab-'+tabId);
+  panel.classList.add('active');
+}
+
+function setThumb(img, idx){
+  document.querySelectorAll('.gallery-thumbs img').forEach(i=>i.classList.remove('active'));
+  img.classList.add('active');
+  const main = document.getElementById('gimg');
+  main.style.opacity = '0';
+  main.style.transform = 'scale(.97)';
+  setTimeout(()=>{
+    main.src = img.src;
+    main.style.opacity = '1';
+    main.style.transform = '';
+    main.style.transition = 'opacity .3s, transform .3s';
+    lbIndex = idx;
+  }, 180);
+}
+
+function scrollAbout(){
+  if(currentPage !== 'home'){ nav('home'); setTimeout(()=>{ const el=document.getElementById('about'); if(el) el.scrollIntoView({behavior:'smooth'}); },500); return; }
+  const el = document.getElementById('about');
+  if(el) el.scrollIntoView({behavior:'smooth'});
+}
+
+// ─── SCROLL REVEAL ────────────────────────────────────
+function observeReveal(){
+  const obs = new IntersectionObserver((entries)=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting){
+        e.target.classList.add('visible');
+        obs.unobserve(e.target);
+      }
+    });
+  },{threshold:.15});
+  document.querySelectorAll('.reveal,.step').forEach(el=>obs.observe(el));
+}
+
+// ─── SCROLL HEADER ────────────────────────────────────
+window.addEventListener('scroll',()=>{
+  document.getElementById('main-header').classList.toggle('scrolled', scrollY > 20);
+});
+
+// ─── INIT ─────────────────────────────────────────────
+nav('home');
+</script>
+</body>
+</html>
